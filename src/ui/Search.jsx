@@ -2,7 +2,7 @@ import { useContext, useState } from "react"
 import { ProductProvider } from "../context/ProductContext";
 import { Link } from "react-router";
 
-const Search = () => {
+const Search = ({ className }) => {
     const { products } = useContext(ProductProvider)
     const [searchTerm, setSearchTerm] = useState("");
 
@@ -12,7 +12,7 @@ const Search = () => {
 
 
     return (
-        <div className="hidden md:block grow relative">
+        <div className={`relative ${className ? className : ""}`}>
             <label className="input w-full" data-theme="light">
                 <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <g
